@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIFA Card - FC KIET</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- FIFA Card -->
+  <div class="fifa-card" id="card">
+    <!-- Top-left rating + position + flag + logo -->
+    <div class="top-left">
+      <div class="rating" id="rating">99</div>
+      <div class="position" id="position">ST</div>
+      <div class="flag">
+        <img src="assets/india.jpeg" alt="India Flag">
+      </div>
+      <div class="club-logo">
+        <img src="assets/images.png" alt="FC KIET">
+      </div>
+    </div>
+
+    <!-- Player Image -->
+    <div class="player-img">
+      <img id="uploadedPlayer" src="" alt="">
+    </div>
+
+    <!-- Player Name -->
+    <div class="player-name" id="playerName">PLAYER NAME</div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat"><span>PAC</span><span id="pac">99</span></div>
+      <div class="stat"><span>SHO</span><span id="sho">99</span></div>
+      <div class="stat"><span>PAS</span><span id="pas">99</span></div>
+      <div class="stat"><span>DRI</span><span id="dri">99</span></div>
+      <div class="stat"><span>DEF</span><span id="def">99</span></div>
+      <div class="stat"><span>PHY</span><span id="phy">99</span></div>
+    </div>
+
+    <!-- Bottom Text -->
+    <div class="bottom-text">FC KIET 
+      <br> UNITED WE RISE</div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <h2>Edit Player Card</h2>
+    <label>Card Type</label>
+    <select id="cardType" onchange="updateCardType()">
+      <option value="gold">Gold</option>
+      <option value="silver">Silver</option>
+      <option value="bronze">Bronze</option>
+      <option value="special">Special</option>
+    </select>
+
+    <label>Player Name</label>
+    <input type="text" id="nameInput" value="PLAYER NAME" oninput="updateCard()">
+
+    <label>Position</label>
+    <input type="text" id="positionInput" value="ST" oninput="updateCard()">
+
+    <label>PAC</label>
+    <input type="number" id="pacInput" value="99" min="1" max="99" oninput="updateCard()">
+    <label>SHO</label>
+    <input type="number" id="shoInput" value="99" min="1" max="99" oninput="updateCard()">
+    <label>PAS</label>
+    <input type="number" id="pasInput" value="99" min="1" max="99" oninput="updateCard()">
+    <label>DRI</label>
+    <input type="number" id="driInput" value="99" min="1" max="99" oninput="updateCard()">
+    <label>DEF</label>
+    <input type="number" id="defInput" value="99" min="1" max="99" oninput="updateCard()">
+    <label>PHY</label>
+    <input type="number" id="phyInput" value="99" min="1" max="99" oninput="updateCard()">
+
+    <label>Upload Player Image</label>
+    <input type="file" accept="image/*" onchange="uploadPlayerImage(event)">
+    <button onclick="downloadCard()">Download Card</button>
+  </div>
+
+  <!-- Footer at bottom-right -->
+  <div class="footer" id="footer">
+    <div>Designed by SATYAM SRIVASTAV</div>
+    <div>satysamsricode07@gmail.com</div>
+  </div>
+
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
